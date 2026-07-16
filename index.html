@@ -1,0 +1,172 @@
+<?php
+session_start();
+
+if (isset($_SESSION['usuario'])) {
+    header("Location: index.php");
+    exit();
+}
+?>
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>UTURED | Iniciar Sesión</title>
+
+    <link rel="stylesheet" href="css/login.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <!-- Panel izquierdo -->
+
+    <div class="lado-izquierdo">
+
+        <div class="logos">
+
+            <img src="img/anep.png" alt="ANEP">
+
+            <img src="img/utu.png" alt="UTU">
+
+        </div>
+
+        <div class="contenido">
+
+            <div class="icono">
+
+                <i class="fa-solid fa-book-open"></i>
+
+            </div>
+
+            <h1>
+
+                Bienvenido a tu plataforma educativa
+
+            </h1>
+
+            <p>
+
+                Toda la información que necesitas,
+                en un solo lugar.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Panel derecho -->
+
+    <div class="lado-derecho">
+
+        <form
+            action="php/iniciar_sesion.php"
+            method="POST"
+            id="formLogin">
+
+            <h2>
+
+                Iniciar sesión
+
+            </h2>
+
+            <p>
+
+                Accede a tu cuenta
+
+            </p>
+
+            <label>
+
+                Correo electrónico
+
+            </label>
+
+            <div class="input">
+
+                <input
+
+                    type="email"
+
+                    name="correo"
+
+                    id="correo"
+
+                    placeholder="correo@ejemplo.com"
+
+                    required>
+
+                <i class="fa-regular fa-envelope"></i>
+
+            </div>
+
+            <label>
+
+                Contraseña
+
+            </label>
+
+            <div class="input">
+
+                <input
+
+                    type="password"
+
+                    name="password"
+
+                    id="password"
+
+                    placeholder="********"
+
+                    required>
+
+                <i
+
+                    class="fa-regular fa-eye"
+
+                    id="mostrar">
+
+                </i>
+
+            </div>
+
+            <div class="opciones">
+
+                <a href="#">
+
+                    ¿Olvidaste tu contraseña?
+
+                </a>
+
+            </div>
+
+            <button type="submit">
+
+                Iniciar sesión
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="js/login.js"></script>
+
+</body>
+
+</html>
